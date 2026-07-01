@@ -1,0 +1,36 @@
+[0:00 — HOOK]
+Hello everyone. Today I am excited to show you TravelBuddy, a secure, intelligent multi-agent travel concierge built on Google's ADK 2.0. Planning trips can be overwhelming and often involves sending sensitive data like passports or emails to external APIs. TravelBuddy solves this by automating personalized trip itineraries and packing guides, wrapped completely in robust data privacy and security check guards.
+
+[0:20 — WHAT IT IS]
+TravelBuddy belongs to the Concierge Agents track. It acts as a smart vacation planner that handles weather checks, local activity recommendations, and customized packing lists dynamically while verifying user safety at every step.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the screen, this is the project banner for TravelBuddy. Our goal is to make travel planning automated, secure, and intelligent for the modern traveler.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture diagram to see how a request flows through our system.
+When a user submits a prompt, it enters the Security Checkpoint first. This checkpoint scrubs any PII like email addresses and passport numbers, and detects jailbreaks or dangerous destinations like Iran or North Korea.
+If the security check passes, the prompt is forwarded to our central Orchestrator. 
+The Orchestrator coordinates the plan by delegating tasks to two specialized sub-agents: the travel_planner and the packing_advisor.
+These sub-agents use our local MCP server tools in the background to fetch location-specific weather, sightseeing spots, and packing checklists.
+Finally, the results are formatted and paused at the Human Approval Gate before any final output is delivered.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see the agent in action. I will type our first test case: "I want to plan a 4-day trip to Tokyo."
+(pause and submit query)
+You can see that the Security Checkpoint has run in the background. It validated the prompt and extracted Tokyo and 4 days into the session state.
+Now, the orchestrator is invoking our sub-agents. The travel_planner checks weather and activities using the local MCP server, and the packing_advisor compiles a rain-resistant list since it might shower.
+(pause for LLM generation)
+And here is the Human-in-the-loop gate! The system paused execution and returned a clean preview card. It shows a complete 4-day itinerary, our suggested packing checklist, and a quick summary. It's asking for my approval.
+If I wanted to make a change, I could specify it. But this looks great, so I will reply "yes".
+(submit "yes" response)
+The workflow resumes, routes to the final output node, and renders our finalized, approved trip plan.
+
+[3:00 — SECURITY & MCP]
+To make sure this is production-ready, we've implemented strict security safeguards. You can see the structured JSON audit logs in the terminal right here for every execution step, showing threat classifications. Our MCP server is modular, allowing us to connect real-time weather APIs or booking channels in the future without changing the core agent instructions.
+
+[3:30 — IMPACT / CLOSE]
+TravelBuddy provides a complete prototype for the next generation of safe, collaborative AI assistants. It saves travelers hours of manual research while ensuring their personal data never leaks. Thank you!
